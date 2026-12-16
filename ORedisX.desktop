@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ORedisX
+GenericName=Redis Config Auditor
+Comment=Offline Redis/Valkey/KeyDB config auditor — bind/protected-mode, auth/ACL, dangerous commands, TLS, persistence, replication; safe probe; CWE + ATT&CK, SARIF
+Exec=x-terminal-emulator -e bash -c "ORedisX; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=Security;System;Database;
+Keywords=ORedisX;owlsec;redis;valkey;keydb;acl;audit;sarif;
+StartupNotify=true

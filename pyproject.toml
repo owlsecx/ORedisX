@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oredisx"
+version = "1.0"
+description = "Redis / Valkey / KeyDB Configuration Auditor — offline, read-only audit of bind & protected-mode exposure, requirepass/ACL strength, dangerous & renamed commands, TLS, persistence & filesystem, replication/cluster/Sentinel, service units and hardening, with an optional safe PING+INFO probe, scored A+…F with CWE + MITRE ATT&CK and TXT/MD/JSON/CSV/SARIF export"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["redis", "valkey", "keydb", "acl", "protected-mode", "audit", "security", "sarif", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Database",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+ORedisX = "oredisx.entry_point:main"
+
+[tool.setuptools]
+packages = ["oredisx"]

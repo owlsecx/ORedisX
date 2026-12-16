@@ -1,91 +1,102 @@
-# 🦉 ORedisX
+<h1 align="center">🦉 ORedisX</h1>
+
+<p align="center"><b>Redis / Valkey / KeyDB Configuration Auditor</b><br/>
+Bind · Protected-Mode · Auth · ACL · Commands · TLS · Persistence · Replication · Probe · SARIF</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OScan-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-Audit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **ORedisX** — Redis / Valkey / KeyDB Configuration Auditor
+<p align="center">
+  <a href="https://github.com/owlsecx/ORedisX/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **AUTHORISED USE ONLY.** Offline by design — ORedisX reads config files only;
+> its optional probe sends **PING + INFO** and never authenticates or runs data
+> commands. Audit only systems you own or are authorised to assess.
 
 ## 📌 Overview
 
-ORedisX is an offline configuration auditor for Redis, Valkey and KeyDB. It parses redis.conf-style files with include chains and ACL rules, and flags network exposure, weak authentication, dangerous commands, TLS gaps and persistence-based write primitives. An optional safe probe performs only PING/INFO, never AUTH.
+> 🔓 Fully open source (GNU GPL-3.0) · standard library only — no dependencies.
 
----
+ORedisX is an **offline, read-only** security auditor for **Redis** and its forks
+**Valkey** and **KeyDB**. It parses `redis.conf` with a stdlib parser that mirrors
+Redis's own `sdssplitargs` quoting and `include` semantics, then checks network
+**exposure** (`bind`, `protected-mode`), **authentication** (`requirepass`, ACL
+users and rule strength), **dangerous & renamed commands**, **TLS**,
+**persistence** and filesystem (RDB/AOF directory and dump permissions),
+**replication / cluster / Sentinel**, **service units** (systemd, `--root` aware),
+and general **hardening / hygiene**. An optional **safe probe** sends only
+`PING` + `INFO` (never `AUTH`). Secrets are masked; findings carry a **CWE** and
+**MITRE ATT&CK** mapping, are scored and graded **A+…F**, and export to
+**TXT / MD / JSON / CSV / SARIF 2.1.0**.
+
+## 💭 Why I built this
+
+An unauthenticated Redis bound to `0.0.0.0` with `protected-mode no` is one of the
+most reliably exploited misconfigurations on the internet — `CONFIG SET dir` + a
+write command drops an SSH key or cron job. The risky settings are spread across
+`bind`, `requirepass`, the ACL users, renamed commands and the persistence dir,
+and Valkey/KeyDB add their own quirks. I wanted one dependency-free tool that
+parses the config exactly like the server, judges all of that, and (optionally)
+confirms exposure with the safest possible probe — never touching your data.
 
 ## ✨ Features
 
-- Faithful redis.conf/valkey.conf/keydb.conf parser with include chains and per-directive origins
-- ACL engine for inline and external rules (nopass, plaintext, over-privilege)
-- Network-exposure analysis of bind, protected-mode and unix sockets
-- Dangerous-command matrix (FLUSHALL, CONFIG, DEBUG, EVAL and more) with rename/ACL awareness
-- TLS review and persistence write-primitive detection
-- Optional safe PING/INFO probe, CWE/MITRE mapping and TXT/MD/JSON/CSV/SARIF export
+- `redis.conf` parser mirroring **sdssplitargs** quoting + **include** semantics
+- **Network exposure** (`bind`, `protected-mode`), **auth** (`requirepass`, ACL strength)
+- **Dangerous & renamed commands**, **TLS**, **persistence** & RDB/AOF permissions
+- **Replication / cluster / Sentinel**, **systemd** service units, hardening & hygiene
+- Optional **safe probe** — `PING` + `INFO` only, never `AUTH`
+- **CWE + MITRE ATT&CK** on every rule; **A+…F** scoring; secrets masked
+- `--root` / `--scan` discovery; export **TXT / MD / JSON / CSV / SARIF**; `--fail-on`
+- `--demo` self-test; interactive menu TUI and a non-interactive CLI
+- Works with **Redis, Valkey and KeyDB**
 
----
+## 📥 Install
 
-## ⚙️ Requirements
-
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+```bash
+git clone https://github.com/owlsecx/ORedisX.git
+cd ORedisX
+pip install .        # stdlib only, no dependencies
+# or: python3 -m oredisx
+```
 
 ## 🚀 Usage
 
 ```bash
-./ORedisX -c /etc/redis/redis.conf
-./ORedisX --scan --root /mnt/collected --sarif -o report.sarif
-./ORedisX --probe 127.0.0.1:6379 --fail-on high
-./ORedisX --help
+ORedisX                                   # interactive menu
+ORedisX --conf /etc/redis/redis.conf      # audit a config file
+ORedisX --root /mnt/case --sarif -o oredisx.sarif --fail-on high
+ORedisX --scan                            # discover configs on this host
+ORedisX --probe 127.0.0.1:6379            # safe PING + INFO probe
+ORedisX --list-rules --format md
+ORedisX --explain RDX-001
+ORedisX --demo                            # self-test
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`oredisx/`): `identity_constants`, `colour_design_system`,
+`ui_primitives`, `config`, `finding_model`, `rule_catalogue`, `knowledge_base`,
+`path_helpers`, `config_parser` (parser + ACL engine), `secret_strength`, the
+check modules (`checks_exposure`, `checks_crypto_data`, `checks_host`),
+`discovery`, `safe_probe`, `orchestration`, `rendering`, `exports`,
+`save_clipboard`, `demo_selftest`, `interactive_modules`, `menu`,
+`cli_non_interactive` and `entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./ORedisX --help   # watch every network call
-firejail --net=none ./ORedisX --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).
