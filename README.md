@@ -19,9 +19,7 @@ Bind · Protected-Mode · Auth · ACL · Commands · TLS · Persistence · Repli
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY.** Offline by design — ORedisX reads config files only;
-> its optional probe sends **PING + INFO** and never authenticates or runs data
-> commands. Audit only systems you own or are authorised to assess.
+> ⚠️ **AUTHORISED USE ONLY** — Offline by design — ORedisX reads config files only; its optional probe sends **PING + INFO** and never authenticates or runs data commands. Audit only systems you own or are authorised to assess. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -60,6 +58,12 @@ confirms exposure with the safest possible probe — never touching your data.
 - `--root` / `--scan` discovery; export **TXT / MD / JSON / CSV / SARIF**; `--fail-on`
 - `--demo` self-test; interactive menu TUI and a non-interactive CLI
 - Works with **Redis, Valkey and KeyDB**
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
