@@ -8,7 +8,7 @@ version = "1.0"
 description = "Redis / Valkey / KeyDB Configuration Auditor — offline, read-only audit of bind & protected-mode exposure, requirepass/ACL strength, dangerous & renamed commands, TLS, persistence & filesystem, replication/cluster/Sentinel, service units and hardening, with an optional safe PING+INFO probe, scored A+…F with CWE + MITRE ATT&CK and TXT/MD/JSON/CSV/SARIF export"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["redis", "valkey", "keydb", "acl", "protected-mode", "audit", "security", "sarif", "owlsec"]
 classifiers = [
